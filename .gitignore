@@ -1,0 +1,28 @@
+# Build outputs
+dist/
+build/
+*.spec
+*.exe
+*.app
+*.dmg
+*.zip
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Downloaded media / temporary files
+*.ts
+*.mp4
+*.mkv
+*.vtt
+*.part
+audit*.png
+preview_*.png
+
+# OS files
+.DS_Store
+Thumbs.db
