@@ -334,7 +334,7 @@ class NativePlayerWidget(QWidget):
             "background: rgba(8, 6, 14, 215); color: #FFFFFF; font-size: 16.5px; "
             "font-weight: 700; padding: 6px 24px; border-bottom-left-radius: 13px; border-bottom-right-radius: 13px;"
         )
-        self.sub_lbl.hide()
+        # Keep always visible so the video NEVER jumps/resizes when captions appear or disappear!
         sl.addWidget(self.sub_lbl)
         root.addWidget(self.stage, 1)
 
@@ -464,7 +464,7 @@ class NativePlayerWidget(QWidget):
         self._offset_ms = 0
         self._total_ms = 0
         self._last_saved_s = -1
-        self.sub_lbl.hide()
+        self.sub_lbl.setText("")
         self.status_lbl.setText("Loading stream...")
         self.status_lbl.show()
         self.time_cur.setText("00:00")
@@ -539,7 +539,7 @@ class NativePlayerWidget(QWidget):
         p = Path(file_path)
         self.title_lbl.setText(title or p.stem)
         self._cues = []
-        self.sub_lbl.hide()
+        self.sub_lbl.setText("")
         self.status_lbl.hide()
         self.player.setSource(QUrl.fromLocalFile(str(p)))
         self.player.play()
@@ -598,7 +598,7 @@ class NativePlayerWidget(QWidget):
     def _toggle_cc(self) -> None:
         self._subs_on = self.cc_btn.isChecked()
         if not self._subs_on:
-            self.sub_lbl.hide()
+            self.sub_lbl.setText("")
 
     def _on_back(self) -> None:
         if self._is_fs:
@@ -635,11 +635,8 @@ class NativePlayerWidget(QWidget):
                 if s <= real_ms <= e:
                     txt = b
                     break
-            if txt:
+            if self.sub_lbl.text() != txt:
                 self.sub_lbl.setText(txt)
-                self.sub_lbl.show()
-            else:
-                self.sub_lbl.hide()
 
     def _on_dur(self, dur: int) -> None:
         if not self._is_hls and dur > 0:
