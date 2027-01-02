@@ -11,7 +11,7 @@ Clean, fast, ad-free interface. Built-in native player. Multi-season grouping. N
 <br />
 
 [![Download for Windows](https://img.shields.io/badge/Download-Windows%20(.exe)-F47521?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/neillovesall/KitsuneTube/releases/latest)
-[![Download for macOS](https://img.shields.io/badge/Download-macOS%20(.zip)-FF5E7E?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/neillovesall/KitsuneTube/releases/latest)
+[![Download for macOS](https://img.shields.io/badge/Download-macOS%20(.dmg)-FF5E7E?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/neillovesall/KitsuneTube/releases/latest)
 [![Powered by ani-cli](https://img.shields.io/badge/Powered%20by-ani--cli-8B5CF6?style=for-the-badge)](https://github.com/pystardust/ani-cli)
 
 </div>
@@ -25,11 +25,11 @@ No Python, no terminal commands, no `mpv` or `VLC` install needed. Just download
 | Platform | Download | Setup |
 | :--- | :--- | :--- |
 | **Windows 10 / 11** | **[`KitsuneTube.exe`](https://github.com/neillovesall/KitsuneTube/releases/latest)** | Double-click and start watching. |
-| **macOS (Apple Silicon / Intel)** | **[`KitsuneTube-macOS.zip`](https://github.com/neillovesall/KitsuneTube/releases/latest)** | Download, unzip, and open. No building required. |
+| **macOS (Apple Silicon / Intel)** | **[`KitsuneTube-macOS.dmg`](https://github.com/neillovesall/KitsuneTube/releases/latest)** | Open the `.dmg`, drag **KitsuneTube** into **Applications**, and double-click. No Terminal or building required. |
 
 > **First launch notes:**
 > - **Windows:** If SmartScreen says *"Windows protected your PC"*, click **More info**, then **Run anyway**.
-> - **macOS:** If Gatekeeper blocks the app on first open, run `xattr -cr /Applications/KitsuneTube.app` in Terminal once.
+> - **macOS:** First time only, if macOS says it is from an unidentified developer, **Right-click → Open** (or go to **System Settings → Privacy & Security → Open Anyway**). No Terminal needed.
 
 ---
 
