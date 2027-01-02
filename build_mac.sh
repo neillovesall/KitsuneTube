@@ -10,6 +10,7 @@ pyinstaller --noconfirm --clean --windowed \
   --name KitsuneTube \
   --icon kitsunetube.ico \
   --add-data "assets:assets" \
+  --hidden-import bs4 \
   --hidden-import PySide6.QtSvg \
   --hidden-import PySide6.QtMultimedia \
   --hidden-import PySide6.QtMultimediaWidgets \

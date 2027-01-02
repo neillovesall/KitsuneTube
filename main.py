@@ -1193,7 +1193,7 @@ class EpisodeRow(QFrame):
         play_b = QPushButton(" Play")
         play_b.setObjectName("primaryBtn" if not watched else "secondaryBtn")
         play_b.setIcon(svg_icon("play", "#120B08" if not watched else GREEN, 13))
-        play_b.setFixedWidth(84)
+        play_b.setMinimumWidth(94)
         play_b.clicked.connect(lambda: self.play_clicked.emit(ep.number))
         lay.addWidget(play_b)
 
@@ -1654,6 +1654,7 @@ class KitsuneTubeWindow(QMainWindow):
         self.page_detail = self._make_detail_page()
         self.manga_page = MangaPage(self.store, self.pool)
         self.manga_page.toast_msg.connect(lambda msg, err: self.show_toast(msg, is_error=err))
+        self.manga_page.reader_active.connect(lambda active: self.backdrop.set_animated(False if active else bool(self.store.settings.get("sakura_bg", True))))
         self.player_page = NativePlayerWidget()
         self.player_page.back_requested.connect(self._close_player)
         self.player_page.prev_requested.connect(lambda: self._step_episode(-1))
@@ -1692,6 +1693,12 @@ class KitsuneTubeWindow(QMainWindow):
             b.style().unpolish(b)
             b.style().polish(b)
         mapping = {"discover": 0, "search": 1, "history": 2, "watchlist": 3, "downloads": 4, "settings": 5, "manga": 8}
+        # Hide anime search topbar on Manga tab so there aren't TWO stacked search bars!
+        if hasattr(self, "_topbar_ref"):
+            self._topbar_ref.setVisible(key != "manga")
+        # Pause sakura animation only when inside reader/player
+        if key != "manga":
+            self.backdrop.set_animated(bool(self.store.settings.get("sakura_bg", True)))
         if key in mapping:
             self._switch_page(mapping[key], animate=animate)
             self.store.settings["last_tab"] = key
@@ -2441,7 +2448,7 @@ class KitsuneTubeWindow(QMainWindow):
         back_btn = QPushButton(" Back")
         back_btn.setObjectName("secondaryBtn")
         back_btn.setIcon(svg_icon("arrow_left", TEXT, 14))
-        back_btn.setFixedWidth(94)
+        back_btn.setMinimumWidth(98)
         back_btn.clicked.connect(lambda: self.navigate("discover"))
         top_nav.addWidget(back_btn)
         air_btn = QPushButton(" Schedule")
@@ -3008,6 +3015,7 @@ class KitsuneTubeWindow(QMainWindow):
     def _close_player(self) -> None:
         self._on_player_fs(False)
         self.player_page.stop()
+        self.backdrop.set_animated(bool(self.store.settings.get("sakura_bg", True)))
         self.stack.setCurrentIndex(6 if self.current_anime else 0)
 
     def _on_player_fs(self, on: bool) -> None:
@@ -3107,6 +3115,7 @@ class KitsuneTubeWindow(QMainWindow):
             ep_title = next((f" — {e.title}" for e in self.current_episodes if e.number == ep and e.title), "")
             start_ms = self.store.get_resume_pos(anime, ep)
             self.stack.setCurrentIndex(7)
+            self.backdrop.set_animated(False)
             self.player_page.load_stream(
                 chosen.url,
                 f"{anime.title} · Ep {ep}{ep_title}",
@@ -3288,6 +3297,14 @@ class KitsuneTubeWindow(QMainWindow):
             self.store.data["history"] = []
             self.store.save()
             self.show_toast("History cleared.")
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        idx = self.stack.currentIndex() if hasattr(self, "stack") else -1
+        if idx == 0 and getattr(self, "discover_items", None):
+            self._populate_grid(self.page_discover, [(a, "", False) for a in self.discover_items], "No anime found.")
+        elif idx == 1 and getattr(self, "search_items", None):
+            self._apply_local_search_filter(self.page_search["lfilter"].text())
 
     def closeEvent(self, event) -> None:
         self.store.settings["win_w"] = self.width()
