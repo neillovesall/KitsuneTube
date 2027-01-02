@@ -46,6 +46,7 @@ No Python, no terminal commands, no `mpv` or `VLC` install needed. Just download
   - **Surprise Me** rolls a genuinely random show whenever you cannot decide what to watch.
 - **Smart Downloads Organized by Series:** Fast multi-threaded downloading with pause, resume, retry, atomic `.part` writes, automatic provider failover, disk usage tracking, and per-anime **Auto-delete** policies (`Never`, `3 days`, `7 days`, or `30 days`).
 - **Built-In Resilience:** Uses Windows/OS root certificates (`truststore`), detects blocked responses, supports custom mirrors and proxies, includes DoH diagnostics, and automatically switches providers if one source fails.
+- **Built-In Manga Hub & Reader (via MangaDex):** Browse popular manga, search any title, read English chapters in **Webtoon Scroll** or **Single Page** mode with zoom controls and chapter switching, and download chapters directly as `.cbz` archives.
 - **External Player Option:** Prefer `mpv` or `VLC`? One click opens the current stream in your favorite external player.
 
 ---

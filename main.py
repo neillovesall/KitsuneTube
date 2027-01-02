@@ -86,6 +86,7 @@ from api import (
     sanitize_filename,
 )
 from icons import svg_icon, svg_pixmap
+from manga import MangaPage
 from player import NativePlayerWidget
 
 # ---------------------------------------------------------------------------
@@ -1539,6 +1540,7 @@ class KitsuneTubeWindow(QMainWindow):
         for key, label, jp, ico in [
             ("discover", "Discover", "発見", "flame"),
             ("search", "Search", "検索", "search"),
+            ("manga", "Manga", "漫画", "book"),
             ("history", "Continue", "視聴", "clock"),
             ("watchlist", "Watchlist", "保存", "bookmark"),
             ("downloads", "Downloads", "取得", "download"),
@@ -1650,6 +1652,8 @@ class KitsuneTubeWindow(QMainWindow):
         self.page_downloads = self._make_downloads_page()
         self.page_settings = self._make_settings_page()
         self.page_detail = self._make_detail_page()
+        self.manga_page = MangaPage(self.store, self.pool)
+        self.manga_page.toast_msg.connect(lambda msg, err: self.show_toast(msg, is_error=err))
         self.player_page = NativePlayerWidget()
         self.player_page.back_requested.connect(self._close_player)
         self.player_page.prev_requested.connect(lambda: self._step_episode(-1))
@@ -1671,6 +1675,7 @@ class KitsuneTubeWindow(QMainWindow):
             self.page_settings["root"],
             self.page_detail["root"],
             self.player_page,
+            self.manga_page,
         ):
             self.stack.addWidget(p)
 
@@ -1686,11 +1691,13 @@ class KitsuneTubeWindow(QMainWindow):
             b.setIcon(svg_icon(self.nav_icons[k], ORANGE if active else MUTED, 16))
             b.style().unpolish(b)
             b.style().polish(b)
-        mapping = {"discover": 0, "search": 1, "history": 2, "watchlist": 3, "downloads": 4, "settings": 5}
+        mapping = {"discover": 0, "search": 1, "history": 2, "watchlist": 3, "downloads": 4, "settings": 5, "manga": 8}
         if key in mapping:
             self._switch_page(mapping[key], animate=animate)
             self.store.settings["last_tab"] = key
-        if key == "history":
+        if key == "manga":
+            self.manga_page.ensure_loaded()
+        elif key == "history":
             self._render_history()
         elif key == "watchlist":
             self._render_watchlist()
